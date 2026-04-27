@@ -150,13 +150,13 @@ export default function WeatherBackground() {
                 top: "-28%",
                 left: "50%",
                 transform: "translateX(-50%)",
-                width: "110vw",
-                height: "110vw",
-                maxWidth: 1000,
-                maxHeight: 1000,
+                width: "140vw",
+                height: "140vw",
+                maxWidth: 1200,
+                maxHeight: 1200,
                 background:
-                  "conic-gradient(from 0deg, transparent 0deg, oklch(0.82 0.18 75 / 0.08) 10deg, transparent 20deg, transparent 30deg, oklch(0.82 0.18 75 / 0.08) 40deg, transparent 50deg, transparent 60deg, oklch(0.82 0.18 75 / 0.08) 70deg, transparent 80deg, transparent 90deg, oklch(0.82 0.18 75 / 0.08) 100deg, transparent 110deg, transparent 120deg, oklch(0.82 0.18 75 / 0.08) 130deg, transparent 140deg, transparent 150deg, oklch(0.82 0.18 75 / 0.08) 160deg, transparent 170deg, transparent 180deg, oklch(0.82 0.18 75 / 0.08) 190deg, transparent 200deg, transparent 210deg, oklch(0.82 0.18 75 / 0.08) 220deg, transparent 230deg, transparent 240deg, oklch(0.82 0.18 75 / 0.08) 250deg, transparent 260deg, transparent 270deg, oklch(0.82 0.18 75 / 0.08) 280deg, transparent 290deg, transparent 300deg, oklch(0.82 0.18 75 / 0.08) 310deg, transparent 320deg, transparent 330deg, oklch(0.82 0.18 75 / 0.08) 340deg, transparent 350deg)",
-                borderRadius: "50%",
+                  "conic-gradient(from 0deg, transparent 0deg, oklch(0.82 0.18 75 / 0.07) 8deg, transparent 18deg, transparent 32deg, oklch(0.82 0.18 75 / 0.05) 44deg, transparent 56deg, transparent 65deg, oklch(0.82 0.18 75 / 0.08) 74deg, transparent 84deg, transparent 100deg, oklch(0.82 0.18 75 / 0.05) 109deg, transparent 120deg, transparent 138deg, oklch(0.82 0.18 75 / 0.07) 148deg, transparent 158deg, transparent 168deg, oklch(0.82 0.18 75 / 0.04) 180deg, transparent 192deg, transparent 206deg, oklch(0.82 0.18 75 / 0.06) 217deg, transparent 228deg, transparent 242deg, oklch(0.82 0.18 75 / 0.05) 252deg, transparent 263deg, transparent 278deg, oklch(0.82 0.18 75 / 0.07) 288deg, transparent 298deg, transparent 314deg, oklch(0.82 0.18 75 / 0.04) 325deg, transparent 338deg, transparent 348deg, oklch(0.82 0.18 75 / 0.06) 357deg, transparent 360deg)",
+                filter: "blur(2px)",
               }}
             />
           </>
