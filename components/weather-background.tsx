@@ -147,16 +147,14 @@ export default function WeatherBackground() {
               className="wx-sun-rays"
               style={{
                 position: "absolute",
-                top: "-28%",
+                top: "-160vmax",
                 left: "50%",
                 transform: "translateX(-50%)",
-                width: "140vw",
-                height: "140vw",
-                maxWidth: 1200,
-                maxHeight: 1200,
+                width: "300vmax",
+                height: "300vmax",
                 background:
                   "conic-gradient(from 0deg, transparent 0deg, oklch(0.82 0.18 75 / 0.07) 8deg, transparent 18deg, transparent 32deg, oklch(0.82 0.18 75 / 0.05) 44deg, transparent 56deg, transparent 65deg, oklch(0.82 0.18 75 / 0.08) 74deg, transparent 84deg, transparent 100deg, oklch(0.82 0.18 75 / 0.05) 109deg, transparent 120deg, transparent 138deg, oklch(0.82 0.18 75 / 0.07) 148deg, transparent 158deg, transparent 168deg, oklch(0.82 0.18 75 / 0.04) 180deg, transparent 192deg, transparent 206deg, oklch(0.82 0.18 75 / 0.06) 217deg, transparent 228deg, transparent 242deg, oklch(0.82 0.18 75 / 0.05) 252deg, transparent 263deg, transparent 278deg, oklch(0.82 0.18 75 / 0.07) 288deg, transparent 298deg, transparent 314deg, oklch(0.82 0.18 75 / 0.04) 325deg, transparent 338deg, transparent 348deg, oklch(0.82 0.18 75 / 0.06) 357deg, transparent 360deg)",
-                filter: "blur(2px)",
+                filter: "blur(3px)",
               }}
             />
           </>
