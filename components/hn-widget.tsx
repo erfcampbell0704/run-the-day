@@ -11,6 +11,15 @@ type Story = {
   points: number;
 };
 
+function domain(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
 export default function HnWidget() {
   const [stories, setStories] = useState<Story[] | null>(null);
   const [error, setError] = useState(false);
@@ -34,8 +43,17 @@ export default function HnWidget() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="font-heading text-lg">Hacker News</CardTitle>
+      <CardHeader className="pb-3">
+        <CardTitle className="font-heading text-lg flex items-center gap-2">
+          <span
+            className="inline-flex items-center justify-center w-5 h-5 rounded text-[10px] font-bold text-white"
+            style={{ background: "#FF6600" }}
+            aria-hidden="true"
+          >
+            Y
+          </span>
+          Hacker News
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {error ? (
@@ -43,33 +61,45 @@ export default function HnWidget() {
             Couldn&apos;t load stories.
           </p>
         ) : !stories ? (
-          <ol className="flex flex-col gap-3">
+          <ol className="flex flex-col divide-y divide-border">
             {Array.from({ length: 5 }).map((_, i) => (
-              <li key={i} className="flex flex-col gap-1">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-3 w-16" />
+              <li key={i} className="flex gap-3 py-3 first:pt-0 last:pb-0">
+                <Skeleton className="h-4 w-4 shrink-0 mt-0.5 rounded" />
+                <div className="flex flex-col gap-1.5 flex-1">
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-3 w-28" />
+                </div>
               </li>
             ))}
           </ol>
         ) : (
-          <ol className="flex flex-col gap-4">
+          <ol className="flex flex-col divide-y divide-border">
             {stories.map((story, i) => (
-              <li key={story.objectID} className="flex gap-3 items-start">
-                <span className="text-muted-foreground text-sm tabular-nums w-4 shrink-0 pt-px">
-                  {i + 1}.
+              <li key={story.objectID} className="flex gap-3 py-3 first:pt-0 last:pb-0 group">
+                <span
+                  className="text-sm font-bold tabular-nums w-4 shrink-0 pt-0.5"
+                  style={{ color: "#FF6600" }}
+                >
+                  {i + 1}
                 </span>
-                <div className="flex flex-col gap-0.5">
+                <div className="flex flex-col gap-0.5 min-w-0">
                   <a
                     href={story.url ?? `https://news.ycombinator.com/item?id=${story.objectID}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm leading-snug hover:underline underline-offset-2"
+                    className="text-sm leading-snug font-medium group-hover:text-foreground text-foreground/90 transition-colors"
                   >
                     {story.title}
                   </a>
-                  <span className="text-xs text-muted-foreground">
-                    {story.points} pts
-                  </span>
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    {domain(story.url) && (
+                      <>
+                        <span className="truncate">{domain(story.url)}</span>
+                        <span aria-hidden="true">·</span>
+                      </>
+                    )}
+                    <span>{story.points} pts</span>
+                  </div>
                 </div>
               </li>
             ))}

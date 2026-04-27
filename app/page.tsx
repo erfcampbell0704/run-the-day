@@ -1,23 +1,37 @@
 import Greeting from "@/components/greeting";
 import WeatherWidget from "@/components/weather-widget";
 import HnWidget from "@/components/hn-widget";
+import TimeTheme from "@/components/time-theme";
 
 export default function Home() {
   return (
-    <main className="max-w-160 mx-auto px-4 py-10 w-full flex flex-col gap-8">
-      <section aria-label="Greeting">
-        <Greeting />
-      </section>
+    <>
+      <TimeTheme />
+      <main className="max-w-160 mx-auto px-4 py-12 w-full flex flex-col gap-8">
+        <section
+          aria-label="Greeting"
+          className="animate-fade-up"
+          style={{ animationDelay: "0ms" }}
+        >
+          <Greeting />
+        </section>
 
-      {/* Weather */}
-      <section aria-label="Weather">
-        <WeatherWidget />
-      </section>
+        <section
+          aria-label="Weather"
+          className="animate-fade-up"
+          style={{ animationDelay: "80ms" }}
+        >
+          <WeatherWidget />
+        </section>
 
-      {/* Hacker News */}
-      <section aria-label="Hacker News">
-        <HnWidget />
-      </section>
-    </main>
+        <section
+          aria-label="Hacker News"
+          className="animate-fade-up"
+          style={{ animationDelay: "160ms" }}
+        >
+          <HnWidget />
+        </section>
+      </main>
+    </>
   );
 }
