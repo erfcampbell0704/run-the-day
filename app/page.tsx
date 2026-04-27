@@ -2,11 +2,13 @@ import Greeting from "@/components/greeting";
 import WeatherWidget from "@/components/weather-widget";
 import HnWidget from "@/components/hn-widget";
 import TimeTheme from "@/components/time-theme";
+import WeatherBackground from "@/components/weather-background";
 
 export default function Home() {
   return (
     <>
       <TimeTheme />
+      <WeatherBackground />
       <main className="max-w-160 mx-auto px-4 py-12 w-full flex flex-col gap-8">
         <section
           aria-label="Greeting"

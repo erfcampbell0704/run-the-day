@@ -130,17 +130,6 @@
   }
 }
 
-/* Time-of-day background gradients */
-body[data-time="morning"] {
-  background: radial-gradient(ellipse 120% 80% at 50% -20%, oklch(0.28 0.06 55) 0%, oklch(0.13 0.02 40) 60%);
-}
-body[data-time="afternoon"] {
-  background: radial-gradient(ellipse 120% 80% at 50% -20%, oklch(0.24 0.05 230) 0%, oklch(0.12 0.02 240) 60%);
-}
-body[data-time="evening"] {
-  background: radial-gradient(ellipse 120% 80% at 50% -20%, oklch(0.20 0.06 285) 0%, oklch(0.10 0.03 270) 60%);
-}
-
 /* Time-of-day accent color for greeting + temp bar */
 body[data-time="morning"] .time-accent {
   background: linear-gradient(135deg, oklch(0.85 0.12 65), oklch(0.75 0.14 45));
@@ -186,3 +175,37 @@ body[data-time="evening"] .time-accent-bg {
 .animate-fade-up {
   animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* ── Weather background animations ── */
+
+@keyframes wx-sun-glow {
+  0%, 100% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+  50%       { opacity: 1;   transform: translateX(-50%) scale(1.08); }
+}
+@keyframes wx-sun-rays {
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+@keyframes wx-rainfall {
+  to { transform: translateY(110vh) translateX(-22px); }
+}
+@keyframes wx-snowfall {
+  0%   { transform: translateY(0)     translateX(0);    opacity: 0.9; }
+  33%  { transform: translateY(33vh)  translateX(18px); }
+  66%  { transform: translateY(66vh)  translateX(-14px); }
+  100% { transform: translateY(110vh) translateX(6px);   opacity: 0.3; }
+}
+@keyframes wx-cloud-drift {
+  to { transform: translateX(calc(100vw + 600px)); }
+}
+@keyframes wx-lightning {
+  0%, 87%, 91%, 100% { opacity: 0; }
+  89%                { opacity: 1; }
+  90%                { opacity: 0.4; }
+}
+
+.wx-sun-glow  { animation: wx-sun-glow  5s ease-in-out infinite; }
+.wx-sun-rays  { animation: wx-sun-rays  130s linear infinite; }
+.wx-raindrop  { animation: wx-rainfall  linear infinite; }
+.wx-snowflake { animation: wx-snowfall  linear infinite; }
+.wx-cloud     { animation: wx-cloud-drift linear infinite; }
+.wx-lightning { animation: wx-lightning 9s ease-in-out infinite; }
