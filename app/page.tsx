@@ -1,4 +1,5 @@
 import Greeting from "@/components/greeting";
+import WeatherWidget from "@/components/weather-widget";
 
 export default function Home() {
   return (
@@ -8,7 +9,9 @@ export default function Home() {
       </section>
 
       {/* Weather */}
-      <section aria-label="Weather" />
+      <section aria-label="Weather">
+        <WeatherWidget />
+      </section>
 
       {/* Hacker News */}
       <section aria-label="Hacker News" />
